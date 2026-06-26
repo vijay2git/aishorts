@@ -8,14 +8,26 @@ from app.config.settings import settings
 
 app = FastAPI(title="AI Shorts Editor", version="0.1.0")
 
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # Include routers
+from app.routes import generate as generate_router
 app.include_router(export_router.router, prefix="")
 app.include_router(projects_router.router, prefix="")
+app.include_router(generate_router.router, prefix="/api")
 
 # Mount static files for exported videos
 exports_dir = settings.EXPORTS_DIR
 exports_dir.mkdir(parents=True, exist_ok=True)
 app.mount("/exports", StaticFiles(directory=str(exports_dir)), name="exports")
+app.mount("/projects_static", StaticFiles(directory=str(settings.PROJECTS_DIR)), name="projects_static")
 
 @app.on_event("startup")
 async def startup_event():

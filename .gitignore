@@ -1,0 +1,56 @@
+# ===========================
+# SECRETS - NEVER COMMIT
+# ===========================
+.env
+.env.*
+!.env.example
+
+# ===========================
+# GENERATED PROJECTS (6GB+ of videos)
+# ===========================
+projects/
+
+# ===========================
+# Python
+# ===========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+.coverage
+htmlcov/
+.pytest_cache/
+pytest.ini
+
+# ===========================
+# Node / Next.js
+# ===========================
+node_modules/
+.next/
+out/
+.vercel
+
+# ===========================
+# Large binary / temp files
+# ===========================
+backend/bin/
+backend/test_video.mp4
+*.mp4
+*.m4a
+*.wav
+*.webm
+*.part
+
+# ===========================
+# OS
+# ===========================
+.DS_Store
+Thumbs.db
+desktop.ini

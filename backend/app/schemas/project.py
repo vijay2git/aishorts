@@ -42,6 +42,8 @@ class VideoMetadata(BaseModel):
 class PipelineInfo(BaseModel):
     current_stage: str = ""
     status: str = ""
+    error: str = ""
+    clips: list[dict] = []
     completed: list[str] = []
 
 class AnalysisResults(BaseModel):
